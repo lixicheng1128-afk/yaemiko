@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | 极简设计师作品集</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-main: #1a1a1a;
+            --text-light: #666666;
+            --accent-blue: #e3f2fd; /* 浅蓝色点缀 */
+            --accent-blue-dark: #bbdefb;
+            --border-color: #eeeeee;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- 导航栏 --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 30px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-weight: 600;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            margin-left: 30px;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-light);
+        }
+
+        /* --- 首页 Hero --- */
+        section {
+            padding: 100px 5%;
+            min-height: 100vh;
+        }
+
+        .hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero span {
+            background-color: var(--accent-blue);
+            padding: 0 10px;
+        }
+
+        /* --- 作品展示区 --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .project-card {
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.4s ease;
+        }
+
+        .project-img {
+            width: 100%;
+            aspect-ratio: 4/5;
+            background-color: #f5f5f5;
+            overflow: hidden;
+            border-radius: 4px;
+            position: relative;
+        }
+
+        /* 模拟图片占位图 */
+        .project-img::after {
+            content: "PROJECT IMAGE";
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            color: #ccc;
+            font-size: 0.8rem;
+        }
+
+        .project-card:hover .project-img {
+            transform: translateY(-10px);
+        }
+
+        .project-info {
+            margin-top: 20px;
+        }
+
+        .project-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .project-info p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* --- 关于我 --- */
+        .about-content {
+            max-width: 800px;
+            margin-top: 50px;
+        }
+
+        .about-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--text-light);
+        }
+
+        .contact-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background-color: var(--text-main);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+
+        .contact-btn:hover {
+            background-color: var(--text-light);
+            transform: scale(1.05);
+        }
+
+        /* --- 页脚 --- */
+        footer {
+            padding: 50px 5%;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">STUDIO.JS</div>
+        <div class="nav-links">
+            <a href="#home">首页</a>
+            <a href="#work">作品</a>
+            <a href="#about">关于</a>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <h1>探索<span>视觉</span>的边界，<br>构建纯粹的设计。</h1>
+        <p style="margin-top: 20px; color: var(--text-light);">独立视觉设计师 / UIUX / 品牌策划</p>
+    </section>
+
+    <section id="work">
+        <h2 style="font-size: 2rem; margin-bottom: 40px;">Selected Works</h2>
+        <div class="projects-grid">
+            <a href="#" class="project-card">
+                <div class="project-img" style="background-color: #f0f4f8;"></div>
+                <div class="project-info">
+                    <h3>极简品牌重塑</h3>
+                    <p>Branding / 2025</p>
+                </div>
+            </a>
+            <a href="#" class="project-card">
+                <div class="project-img" style="background-color: var(--accent-blue);"></div>
+                <div class="project-info">
+                    <h3>数字产品交互设计</h3>
+                    <p>UI UX Design / 2025</p>
+                </div>
+            </a>
+            <a href="#" class="project-card">
+                <div class="project-img" style="background-color: #e0e0e0;"></div>
+                <div class="project-info">
+                    <h3>概念摄影艺术展</h3>
+                    <p>Photography / 2024</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 style="font-size: 2rem; margin-bottom: 40px;">About Me</h2>
+        <div class="about-content">
+            <p>你好，我是[你的名字]。一名专注于简约美学与功能性结合的设计师。我相信优秀的设计不应该只是视觉上的堆砌，而应当是解决问题的利器。</p>
+            <p>在过去的三年里，我曾与多个初创品牌合作，通过<span>浅蓝色调</span>的冷静与黑白灰的质感，为用户打造沉浸式的数字体验。</p>
+            <br>
+            <a href="mailto:yourname@email.com" class="contact-btn">联系我</a>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 Studio.JS. All rights reserved. <br>
+        Designed with Passion.
+    </footer>
+
+    <script>
+        // 平滑滚动效果
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
